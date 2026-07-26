@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <script>
     if (window.history && window.history.replaceState) {
@@ -18,12 +19,15 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <!-- Google Fonts: Space Grotesk for a high-tech feel -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
 
   <style>
     :root {
-      --bg-dark: #020617; /* Very dark slate */
-      --accent: #2dd4bf;  /* Neon Teal */
+      --bg-dark: #020617;
+      /* Very dark slate */
+      --accent: #2dd4bf;
+      /* Neon Teal */
       --accent-dark: #0f766e;
       --card-bg: rgba(15, 23, 42, 0.65);
       --card-border: rgba(45, 212, 191, 0.15);
@@ -31,8 +35,14 @@
       --text-muted: #94a3b8;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; user-select: none; }
-    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', sans-serif;
+      user-select: none;
+    }
+
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
@@ -40,10 +50,23 @@
       scroll-behavior: smooth;
     }
 
-    body::-webkit-scrollbar { display: none; }
-    body { -ms-overflow-style: none; scrollbar-width: none; }
-    html { overflow-x: hidden; }
-    img { -webkit-user-drag: none; pointer-events: none; }
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
 
     /* Canvas Background */
     #honeycomb-canvas {
@@ -78,22 +101,41 @@
       transition: all 0.4s ease;
     }
 
-    .logo-container { display: flex; align-items: center; }
-    header h1 { font-size: 1.4em; color: var(--text-main); font-weight: 700; letter-spacing: 0.5px; }
-    header img { height: 45px; margin-right: 12px; }
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
 
-    nav { display: flex; align-items: center; gap: 30px; }
-    nav a { 
-      text-decoration: none; 
-      color: var(--text-muted); 
-      font-weight: 500; 
-      transition: all 0.3s; 
+    header h1 {
+      font-size: 1.4em;
+      color: var(--text-main);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    header img {
+      height: 45px;
+      margin-right: 12px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: all 0.3s;
       font-size: 0.95em;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    nav a:hover { 
-      color: var(--accent); 
+
+    nav a:hover {
+      color: var(--accent);
       text-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
     }
 
@@ -110,15 +152,20 @@
     }
 
     .hero-content {
-      background: radial-gradient(circle, rgba(2,6,23,0.8) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(2, 6, 23, 0.8) 0%, transparent 70%);
       padding: 60px;
       border-radius: 50%;
       animation: pulseGlow 4s infinite alternate;
     }
 
     @keyframes pulseGlow {
-      0% { box-shadow: 0 0 40px rgba(45, 212, 191, 0.0); }
-      100% { box-shadow: 0 0 80px rgba(45, 212, 191, 0.1); }
+      0% {
+        box-shadow: 0 0 40px rgba(45, 212, 191, 0.0);
+      }
+
+      100% {
+        box-shadow: 0 0 80px rgba(45, 212, 191, 0.1);
+      }
     }
 
     #home h1 {
@@ -126,7 +173,7 @@
       font-weight: 700;
       margin-bottom: 20px;
       letter-spacing: -1px;
-      text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
     }
 
     #home h1 span {
@@ -204,7 +251,10 @@
     .bento-item::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       background: radial-gradient(circle at top left, rgba(45, 212, 191, 0.1), transparent 50%);
       opacity: 0;
       transition: opacity 0.4s;
@@ -213,18 +263,31 @@
     .bento-item:hover {
       transform: translateY(-5px);
       border-color: rgba(45, 212, 191, 0.5);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(45, 212, 191, 0.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(45, 212, 191, 0.1);
     }
 
-    .bento-item:hover::before { opacity: 1; }
+    .bento-item:hover::before {
+      opacity: 1;
+    }
 
     /* About Bento Spans */
-    #about .bento-item:nth-child(1) { grid-column: span 4; }
-    #about .bento-item:nth-child(2) { grid-column: span 2; }
-    #about .bento-item:nth-child(3) { grid-column: span 2; }
+    #about .bento-item:nth-child(1) {
+      grid-column: span 4;
+    }
+
+    #about .bento-item:nth-child(2) {
+      grid-column: span 2;
+    }
+
+    #about .bento-item:nth-child(3) {
+      grid-column: span 2;
+    }
 
     /* Services Bento Spans */
-    #services .bento-item { grid-column: span 2; text-align: center; }
+    #services .bento-item {
+      grid-column: span 2;
+      text-align: center;
+    }
 
     .bento-item h3 {
       color: var(--accent);
@@ -267,7 +330,7 @@
       border: 1px solid var(--card-border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
     }
 
     .terminal-header {
@@ -279,10 +342,23 @@
       border-bottom: 1px solid var(--card-border);
     }
 
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot.red { background: #ef4444; }
-    .dot.yellow { background: #eab308; }
-    .dot.green { background: #22c55e; }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot.red {
+      background: #ef4444;
+    }
+
+    .dot.yellow {
+      background: #eab308;
+    }
+
+    .dot.green {
+      background: #22c55e;
+    }
 
     .product-table-wrap {
       overflow-x: auto;
@@ -309,12 +385,12 @@
 
     .product-table td {
       padding: 15px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       vertical-align: middle;
     }
 
     .product-table tr:hover {
-      background: rgba(255,255,255,0.02);
+      background: rgba(255, 255, 255, 0.02);
     }
 
     .product-table .logo-cell img {
@@ -324,8 +400,15 @@
       object-fit: contain;
     }
 
-    .product-table .name-cell { font-weight: 700; color: #fff; }
-    .product-table .desc-cell { color: var(--text-muted); font-size: 0.9em; }
+    .product-table .name-cell {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .product-table .desc-cell {
+      color: var(--text-muted);
+      font-size: 0.9em;
+    }
 
     .dl-btn {
       display: inline-flex;
@@ -337,12 +420,16 @@
       font-weight: 600;
       text-decoration: none;
       color: white;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       transition: all 0.2s ease;
     }
 
-    .dl-btn:hover { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+    .dl-btn:hover {
+      background: var(--accent);
+      color: var(--bg-dark);
+      border-color: var(--accent);
+    }
 
     .visit-link {
       color: var(--accent);
@@ -353,7 +440,10 @@
       align-items: center;
       gap: 6px;
     }
-    .visit-link:hover { text-shadow: 0 0 10px rgba(45,212,191,0.5); }
+
+    .visit-link:hover {
+      text-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
+    }
 
     .coming-soon-tag {
       font-size: 0.75em;
@@ -382,7 +472,7 @@
       transition: all 0.4s ease;
       color: var(--text-main);
     }
-    
+
     .contact-card i {
       font-size: 3em;
       margin-bottom: 20px;
@@ -403,8 +493,10 @@
       transform: translateY(-10px);
       box-shadow: 0 10px 30px rgba(45, 212, 191, 0.2);
     }
-    
-    .contact-card:hover i { transform: scale(1.2); }
+
+    .contact-card:hover i {
+      transform: scale(1.2);
+    }
 
     footer {
       text-align: center;
@@ -422,6 +514,7 @@
       transform: translateY(30px);
       transition: all 0.8s ease;
     }
+
     .reveal.active {
       opacity: 1;
       transform: translateY(0);
@@ -429,17 +522,46 @@
 
     /* Responsive */
     @media (max-width: 992px) {
-      .bento-grid { grid-template-columns: repeat(2, 1fr); }
-      #about .bento-item:nth-child(1) { grid-column: span 2; }
-      .contact-grid { grid-template-columns: 1fr; }
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #about .bento-item:nth-child(1) {
+        grid-column: span 2;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 768px) {
-      header { flex-direction: column; border-radius: 16px; padding: 15px; }
-      nav { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
-      #home h1 { font-size: 2.5em; }
-      .bento-grid { grid-template-columns: 1fr; }
-      #about .bento-item:nth-child(1), #about .bento-item:nth-child(2), #about .bento-item:nth-child(3), #services .bento-item { grid-column: span 1; }
+      header {
+        flex-direction: column;
+        border-radius: 16px;
+        padding: 15px;
+      }
+
+      nav {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      #home h1 {
+        font-size: 2.5em;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #about .bento-item:nth-child(1),
+      #about .bento-item:nth-child(2),
+      #about .bento-item:nth-child(3),
+      #services .bento-item {
+        grid-column: span 1;
+      }
     }
   </style>
 </head>
@@ -467,7 +589,8 @@
   <section id="home">
     <div class="hero-content">
       <h1>Welcome to <span>I</span>ndia <span>S</span>oft <span>S</span>olutions</h1>
-      <p>We design and develop powerful digital experiences — from mobile apps to web platforms — to help businesses grow with technology.</p>
+      <p>We design and develop powerful digital experiences — from mobile apps to web platforms — to help businesses
+        grow with technology.</p>
       <a href="#services" class="home-btn">Explore Our Work</a>
     </div>
   </section>
@@ -478,15 +601,22 @@
     <div class="bento-grid">
       <div class="bento-item reveal">
         <h3>🏢 Who We Are</h3>
-        <p>India Soft Solutions (ISS) is a creative and technology-driven SaaS company focused on delivering modern, high-quality digital solutions for businesses and individuals. We specialize in web development, mobile apps, and customized software designed to enhance user experience and business growth. With innovation, precision, and customer satisfaction at our core, ISS transforms ideas into impactful digital realities.</p>
+        <p>India Soft Solutions (ISS) is a creative and technology-driven SaaS company focused on delivering modern,
+          high-quality digital solutions for businesses and individuals. We specialize in web development, mobile apps,
+          and customized software designed to enhance user experience and business growth. With innovation, precision,
+          and customer satisfaction at our core, ISS transforms ideas into impactful digital realities.</p>
       </div>
       <div class="bento-item reveal">
         <h3>🎯 Our Mission</h3>
-        <p>To provide reliable, scalable, and high-performance digital solutions that empower clients to reach new heights through technology and innovation. We strive to blend creativity with technical excellence, ensuring every project reflects quality, precision, and long-term value.</p>
+        <p>To provide reliable, scalable, and high-performance digital solutions that empower clients to reach new
+          heights through technology and innovation. We strive to blend creativity with technical excellence, ensuring
+          every project reflects quality, precision, and long-term value.</p>
       </div>
       <div class="bento-item reveal">
         <h3>🌟 Our Vision</h3>
-        <p>To be a global leader in digital innovation — inspiring change through smart technology, sustainable growth, and creative transformation. We envision a connected world where every business can harness the power of technology to thrive.</p>
+        <p>To be a global leader in digital innovation — inspiring change through smart technology, sustainable growth,
+          and creative transformation. We envision a connected world where every business can harness the power of
+          technology to thrive.</p>
       </div>
     </div>
   </section>
@@ -546,22 +676,37 @@
               <td>01</td>
               <td class="logo-cell"><img src="nestlogo.png" alt="Nest" /></td>
               <td class="name-cell">Nest Communication</td>
-              <td class="desc-cell">Video Communication App, It support Meeting Creation, Joining via ID and live camera/mic control.</td>
-              <td><a href="https://github.com/jayantadutta-code/nestEXEfile/releases/download/v2.1.0/nest_communication.zip" class="dl-btn"><i class="fab fa-windows"></i> .exe</a></td>
-              <td><a href="https://github.com/jayantadutta-code/nestAPKfile/releases/download/v2.1.0/app-release.apk" class="dl-btn" target="_blank"><i class="fab fa-android"></i> .apk</a></td>
-              <td><a href="https://github.com/jayantadutta-code/nestDMGfile/releases/download/v2.1.0/Nest.Communication.app.zip" class="dl-btn" target="_blank"><i class="fa-brands fa-apple"></i> .dmg</a></td>
-              <td><a href="https://nestcomm.netlify.app/" class="visit-link" target="_blank"><i class="fas fa-external-link-alt"></i> Visit</a></td>
+              <td class="desc-cell">Video Communication App, It support Meeting Creation, Joining via ID and live
+                camera/mic control.</td>
+              <td><a
+                  href="https://github.com/jayantadutta-code/nestEXEfile/releases/download/v2.1.0/nest_communication.zip"
+                  class="dl-btn"><i class="fab fa-windows"></i> .exe</a></td>
+              <td><a href="https://github.com/jayantadutta-code/nestAPKfile/releases/download/v2.1.0/app-release.apk"
+                  class="dl-btn" target="_blank"><i class="fab fa-android"></i> .apk</a></td>
+              <td><a
+                  href="https://github.com/jayantadutta-code/nestDMGfile/releases/download/v2.1.0/Nest.Communication.app.zip"
+                  class="dl-btn" target="_blank"><i class="fa-brands fa-apple"></i> .dmg</a></td>
+              <td><a href="https://nestcommunication.vercel.app/" class="visit-link" target="_blank"><i
+                    class="fas fa-external-link-alt"></i> Visit</a></td>
             </tr>
             <!-- Placeholders for rest -->
             <tr>
               <td>02</td>
               <td class="logo-cell"><img src="LeaseVault.png" alt="LeaseVault" /></td>
               <td class="name-cell">LeaseVault</td>
-              <td class="desc-cell">Rental Management App, it is a Flutter-based rental management application powered by a Supabase backend that streamlines the renting process for landlords (lessors) and tenants (lessees).</td>
-              <td><a href="https://github.com/jayantadutta-code/LeaseVaultEXE/releases/download/v1.0.0/lease_vault.zip" class="dl-btn"><i class="fab fa-windows"></i> .exe</a></td>
-              <td><a href="https://github.com/jayantadutta-code/LeaseVaultAPK/releases/download/v1.0.0/app-release.apk" class="dl-btn" target="_blank"><i class="fab fa-android"></i> .apk</a></td>
-              <td><a href="https://github.com/jayantadutta-code/LeaseVaultDMG/releases/download/v1.0.0/LeaseVault.app.zip" class="dl-btn" target="_blank"><i class="fa-brands fa-apple"></i> .dmg</a></td>
-              <td><a href="https://leasevaultweb.netlify.app" class="visit-link" target="_blank"><i class="fas fa-external-link-alt"></i> Visit</a></td>
+              <td class="desc-cell">Rental Management App, it is a Flutter-based rental management application powered
+                by a Supabase backend that streamlines the renting process for landlords (lessors) and tenants
+                (lessees).</td>
+              <td><a href="https://github.com/jayantadutta-code/LeaseVaultEXE/releases/download/v1.0.0/LeaseVault.zip"
+                  class="dl-btn"><i class="fab fa-windows"></i> .exe</a></td>
+                  
+              <td><a href="https://github.com/jayantadutta-code/LeaseVaultAPK/releases/download/v1.0.0/app-release.apk"
+                  class="dl-btn" target="_blank"><i class="fab fa-android"></i> .apk</a></td>
+              <td><a
+                  href="https://github.com/jayantadutta-code/LeaseVaultDMG/releases/download/v1.0.0/LeaseVault.app.zip"
+                  class="dl-btn" target="_blank"><i class="fa-brands fa-apple"></i> .dmg</a></td>
+              <td><a href="https://leasevaultweb.netlify.app" class="visit-link" target="_blank"><i
+                    class="fas fa-external-link-alt"></i> Visit</a></td>
             </tr>
             <tr>
               <td>03</td>
@@ -692,7 +837,7 @@
     const canvas = document.getElementById('honeycomb-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
-    
+
     // Hexagon parameters
     const hexRadius = 40;
     const hexHeight = hexRadius * Math.sqrt(3);
@@ -731,7 +876,7 @@
       ctx.closePath();
       ctx.lineWidth = 1 + alpha * 3;
       ctx.strokeStyle = `rgba(45, 212, 191, ${0.05 + alpha})`;
-      if(alpha > 0.1) {
+      if (alpha > 0.1) {
         ctx.fillStyle = `rgba(45, 212, 191, ${alpha * 0.15})`;
         ctx.fill();
       }
@@ -747,7 +892,7 @@
           let x = col * xOffset;
           let y = row * yOffset;
           if (col % 2 === 1) y += yOffset / 2;
-          
+
           let alpha = 0;
           if (mouse.x !== null) {
             const dx = mouse.x - x;
@@ -759,7 +904,7 @@
               alpha = 1 - (distance / maxDist);
             }
           }
-          
+
           drawHexagon(x, y, hexRadius, alpha);
         }
       }
@@ -768,4 +913,5 @@
     animate();
   </script>
 </body>
+
 </html>
